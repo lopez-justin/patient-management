@@ -1,3 +1,45 @@
 spring:
   application:
     name: auth-service
+
+  profiles:
+    active:
+      - dev
+
+  jpa:
+    open-in-view: false
+
+app:
+  jwt:
+    issuer: ${JWT_ISSUER:auth-service}
+    access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:15m}
+    refresh-token-ttl: ${JWT_REFRESH_TOKEN_TTL:30d}
+    clock-skew: ${JWT_CLOCK_SKEW:60s}
+    key-id: ${JWT_KEY_ID:auth-key-1}
+    private-key: ${JWT_PRIVATE_KEY:}
+    public-key: ${JWT_PUBLIC_KEY:}
+  bootstrap-admin:
+    username: ${BOOTSTRAP_ADMIN_USERNAME:}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+
+server:
+  port: 8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: auth-service
+    description: Authentication and token service
+    version: 0.0.1-SNAPSHOT
+
+logging:
+  level:
+    root: info
