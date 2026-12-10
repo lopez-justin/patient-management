@@ -16,7 +16,7 @@ public class JwksController {
         this.jwks = new JWKSet(rsaKey.toPublicJWK()).toJSONObject();
     }
 
-    @GetMapping("/.well-known/jwks.json")
+    @GetMapping("/api/v1/auth/.well-known/jwks.json")
     public Map<String, Object> keys() {
         return jwks;
     }
