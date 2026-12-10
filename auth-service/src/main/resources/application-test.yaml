@@ -15,6 +15,45 @@ app:
     refresh-token-ttl: 30d
     clock-skew: 60s
     key-id: test-key
+    private-key: |
+      -----BEGIN PRIVATE KEY-----
+      MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC6SF3ljdQ+Cza1
+      JKFEl4l2OOrPZvF24/42VovSP5D6DsGBGjEYXh9MqOolqip0UGXVMgcK/8peJ2Kz
+      VU8Ra2P0UpPjRP33b1Yk4HThRwIkZMI50Vuu/XHXHC/FWepJXS00WUklKD1sYdYx
+      XYnsSpHq29q4MAPaXdPjC8xPcqJWHK+D8Yq/hCBWDVOJ1NYVH+5+49IQv/smZkSP
+      faQm+wHKnPp3DkJpwRbVum+B3r+2M2QaDUVqv/CE7ejpIoO0Bukza2soDdvQNNSG
+      LTL3Gcx8CCC07Q6Lbuo5kVQiUoHY1HdMQs65ohLRYjubvkYdrb6FQwQlkypPbWRl
+      C45ohN4hAgMBAAECggEADFdVz5FC4DPL+9o7Mn+IZHDge/CwMWLPaUT4kThG3/O9
+      6Ovisfn786jPjyk9emRtKqx2ADBY26Rn8V7G4aEn7eLR2C4U76FmDdFhzOu9MTE/
+      sNobsdv2mi9/qec+eOSXmK7Y0RssxPmb81WxsoBwnfE5n0qgprhHaY5TJDXnzVgo
+      dgujOU2pq17s93W0K6SkFJ3Cov3k2uUxY9UB/a+w5Qt3i58ckqq1qec14hkeBM9c
+      M86ZgdGNRAQIefCcpVn1SRmfPTbMlkVpD0/ezApvFDQIdcM9vMeGElfvuc86C6ys
+      fhH/XhfEFaMepGUSmh4VxV1xil4LxZ3bNcbW13E3tQKBgQDzf9LWZBZ/rjx/cYIh
+      yZPcgC051/BFOCoowwprL4F4piEbpxyPf09013Vwf7n/PB5mJOMWDb/dDmo24Xup
+      8e8Wg0YKaW/Qw/Yk8cDQwB7u/UEPYdzsvZSh4rDCEu5VXtnY2ubwxPZjoIgOpDuY
+      fVPlf37eCAgfJUib2J/H3esM0wKBgQDD2JOoKtay7oLZcxisIErK2TAHcDdErXTl
+      PusjNEt51v+mf6WOWViUAbtqaBmi9wXrsXoDMCaJpdHKawVI2B70h1aRPo/hZ6jG
+      G5RddLYGuBTwyiXfCN6njv8bz0d0xPWe9ANB0d0Sb1z7wy5Z8s9IUNLZBDPCoFAn
+      cId5hVOAuwKBgQCc0G8Zvu92XuF7OcCSvdzJnoqBu/1yto8AHUuyZ6+74VFlG6Qb
+      DeQ/3Ro2zysbor35Djxo0YYEeOoSWfhoI/TTzMronapzCiCU/lQsm+3P/61MmLvM
+      gvMbpoArHEH9HM6zB5a+7Dm5Q4Mb2sy+kcfb/tXXa9i/JiWyqDmOX+6mHQKBgCr7
+      7eyK+nRrROzVBiVBMSk0YgY/6uF38KAgHxuq7qXfOl0gxwVnNrnFZ40DLB1IelQw
+      r8bjWpH7gwAaXR6P0Lt6uNVIFewzBCf3Bak9ZHY1EOOIeqdpGvVLvVItPFG0qPQq
+      OkzH8u2I46+eNx4m3LfShXR8J6Af73e4iwNw79LhAoGAceiyPZISQQQzg978J2ko
+      h95mwES4j08iCllfoaTIdEZBiQme5gh5+PsescnZCjLLGtM1+IyaeHje163FI6Y4
+      soBBb5UeYNMrKE5xc8ZjdLmeTzwXy+poSyMWaTyQF1E+9eyZCQVheRbGR1itCgUL
+      V9UkhuGrIf8vJbW269Ko/6o=
+      -----END PRIVATE KEY-----
+    public-key: |
+      -----BEGIN PUBLIC KEY-----
+      MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAukhd5Y3UPgs2tSShRJeJ
+      djjqz2bxduP+NlaL0j+Q+g7BgRoxGF4fTKjqJaoqdFBl1TIHCv/KXidis1VPEWtj
+      9FKT40T9929WJOB04UcCJGTCOdFbrv1x1xwvxVnqSV0tNFlJJSg9bGHWMV2J7EqR
+      6tvauDAD2l3T4wvMT3KiVhyvg/GKv4QgVg1TidTWFR/ufuPSEL/7JmZEj32kJvsB
+      ypz6dw5CacEW1bpvgd6/tjNkGg1Far/whO3o6SKDtAbpM2trKA3b0DTUhi0y9xnM
+      fAggtO0Oi27qOZFUIlKB2NR3TELOuaIS0WI7m75GHa2+hUMEJZMqT21kZQuOaITe
+      IQIDAQAB
+      -----END PUBLIC KEY-----
   bootstrap-admin:
     username: admin
     password: admin12345
