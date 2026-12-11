@@ -1,2 +1,3 @@
-### GET request to retrieve a patient by ID
+### GET request to retrieve a patient by ID (requires auth)
 GET http://localhost:8080/api/v1/patients/{{patientId}}
+Authorization: Bearer {{accessToken}}
