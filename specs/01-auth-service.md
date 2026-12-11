@@ -1,6 +1,6 @@
 # SPEC 01 — Servicio de autenticación (JWT + refresh tokens)
 
-> **Status:** Aprobado
+> **Status:** Implemented
 > **Depends on:** Ninguna (primera spec)
 > **Date:** 2026-12-10
 > **Objective:** Construir `auth-service` con emisión, rotación y revocación de JWT de acceso y refresh tokens, gestión
@@ -131,26 +131,26 @@ DTOs (`dto/`): `LoginRequest(username, password)`, `RefreshRequest(refreshToken)
 
 ## Acceptance criteria
 
-- [ ] `./mvnw -pl auth-service -am clean package` pasa y `./mvnw -pl api-gateway -am clean package` pasa.
-- [ ] Con perfil `dev`, la app arranca contra `auth_db`, Flyway aplica `V1`/`V2` y `ddl-auto: validate` no falla.
-- [ ] Con `BOOTSTRAP_ADMIN_*` definido, el admin se crea en el primer arranque y **no** se duplica al reiniciar.
-- [ ] `POST /api/v1/auth/users` con token ADMIN → 201; con token STAFF → 403; sin token → 401.
-- [ ] `POST /api/v1/auth/login` con credenciales válidas → 200 con `accessToken`, `refreshToken`, `expiresIn`; con
+- [x] `./mvnw -pl auth-service -am clean package` pasa y `./mvnw -pl api-gateway -am clean package` pasa.
+- [x] Con perfil `dev`, la app arranca contra `auth_db`, Flyway aplica `V1`/`V2` y `ddl-auto: validate` no falla.
+- [x] Con `BOOTSTRAP_ADMIN_*` definido, el admin se crea en el primer arranque y **no** se duplica al reiniciar.
+- [x] `POST /api/v1/auth/users` con token ADMIN → 201; con token STAFF → 403; sin token → 401.
+- [x] `POST /api/v1/auth/login` con credenciales válidas → 200 con `accessToken`, `refreshToken`, `expiresIn`; con
   credenciales inválidas → 401.
-- [ ] El access token es RS256, `exp - iat ≈ 900s` e incluye `sub`, `username`, `roles`, `iss`, `jti`.
-- [ ] `GET /api/v1/auth/.well-known/jwks.json` devuelve un JWK cuyo `kid` coincide con el del token y la firma valida
+- [x] El access token es RS256, `exp - iat ≈ 900s` e incluye `sub`, `username`, `roles`, `iss`, `jti`.
+- [x] `GET /api/v1/auth/.well-known/jwks.json` devuelve un JWK cuyo `kid` coincide con el del token y la firma valida
   contra él.
-- [ ] `POST /refresh` con token válido → nuevo par; el refresh anterior queda rechazado; reusar uno ya rotado revoca
+- [x] `POST /refresh` con token válido → nuevo par; el refresh anterior queda rechazado; reusar uno ya rotado revoca
   toda la familia (tokens posteriores → 401).
-- [ ] `POST /logout` revoca el refresh indicado; usarlo después → 401.
-- [ ] `GET /me` con access token válido devuelve `id`, `username`, `role`; sin token o token inválido → 401.
-- [ ] Contraseñas persistidas como hash BCrypt; refresh persistidos como hash SHA-256 (nunca en claro).
-- [ ] Secretos (claves RSA, credenciales DB, admin bootstrap) provienen de variables de entorno; no hay secretos en el
+- [x] `POST /logout` revoca el refresh indicado; usarlo después → 401.
+- [x] `GET /me` con access token válido devuelve `id`, `username`, `role`; sin token o token inválido → 401.
+- [x] Contraseñas persistidas como hash BCrypt; refresh persistidos como hash SHA-256 (nunca en claro).
+- [x] Secretos (claves RSA, credenciales DB, admin bootstrap) provienen de variables de entorno; no hay secretos en el
   repo.
-- [ ] A través del gateway: `/api/v1/patients/**` sin token → 401; con token STAFF/ADMIN → se reenvía a
+- [x] A través del gateway: `/api/v1/patients/**` sin token → 401; con token STAFF/ADMIN → se reenvía a
   `patient-service`; token inválido/expirado → 401.
-- [ ] A través del gateway: `/api/v1/auth/login` funciona sin token y está sujeto a rate limiting Redis.
-- [ ] `docker compose up --build` levanta `auth-service` y `auth-service-db` saludables y el gateway enruta a
+- [x] A través del gateway: `/api/v1/auth/login` funciona sin token y está sujeto a rate limiting Redis.
+- [x] `docker compose up --build` levanta `auth-service` y `auth-service-db` saludables y el gateway enruta a
   `auth-service`.
 
 ## Decisions
