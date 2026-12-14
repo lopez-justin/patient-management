@@ -1,5 +1,19 @@
 {
   "skills": {
+    "aws-sdk-java-v2-core": {
+      "commit": "fe73fb33a09ee6562eeec7415a3f9a3bcf795177",
+      "computedHash": "a4fe5d138cd8ae77fc885af20d74b5316051d65bbf55c39e389ba88f14ef2400",
+      "skillPath": "plugins/developer-kit-java/skills/aws-sdk-java-v2-core/SKILL.md",
+      "source": "giuseppe-trisciuoglio/developer-kit",
+      "sourceType": "github"
+    },
+    "localstack": {
+      "commit": "f8ca624eead2d25f9b74159d7c4fe67d275aca74",
+      "computedHash": "452bea9f597038ba4a1990c2c50a113bf65d46b34bdd11636b8e5f8c26a2509d",
+      "skillPath": "skills/localstack-lifecycle/SKILL.md",
+      "source": "localstack/skills",
+      "sourceType": "github"
+    },
     "spec": {
       "commit": "0c33d2f4f6bcd7efb21756eea6818e0f3f2d72fb",
       "computedHash": "3b0ca8e8732f4218bddbd200ecdee00a040649a195b2528727d43334a019e48c",
