@@ -41,6 +41,7 @@ build/
 # Application-specific
 volumes/
 .env
+infra/cdk.out/
 *.key
 *.pem
 *.p12
