@@ -31,10 +31,17 @@ import software.amazon.awscdk.services.ecs.ContainerDefinitionOptions;
 import software.amazon.awscdk.services.ecs.ContainerImage;
 import software.amazon.awscdk.services.ecs.FargateService;
 import software.amazon.awscdk.services.ecs.FargateTaskDefinition;
+import software.amazon.awscdk.services.ecs.LoadBalancerTargetOptions;
 import software.amazon.awscdk.services.ecs.LogDriver;
 import software.amazon.awscdk.services.ecs.PortMapping;
 import software.amazon.awscdk.services.elasticache.CfnCacheCluster;
 import software.amazon.awscdk.services.elasticache.CfnSubnetGroup;
+import software.amazon.awscdk.services.elasticloadbalancingv2.ApplicationListener;
+import software.amazon.awscdk.services.elasticloadbalancingv2.ApplicationLoadBalancer;
+import software.amazon.awscdk.services.elasticloadbalancingv2.ApplicationProtocol;
+import software.amazon.awscdk.services.elasticloadbalancingv2.ApplicationTargetGroup;
+import software.amazon.awscdk.services.elasticloadbalancingv2.HealthCheck;
+import software.amazon.awscdk.services.elasticloadbalancingv2.TargetType;
 import software.amazon.awscdk.services.iam.CfnRole;
 import software.amazon.awscdk.services.lambda.CfnFunction;
 import software.amazon.awscdk.services.logs.LogGroup;
@@ -186,6 +193,41 @@ public class PatientManagementStack extends Stack {
         addService("analytics-service", 8080, Map.of(
                 "SPRING_PROFILES_ACTIVE", "dev",
                 "KAFKA_BOOTSTRAP_SERVERS", kafkaBrokers));
+
+        addService("prometheus", 9090, Map.of());
+
+        addService("grafana", 3000, Map.of(
+                "GF_SECURITY_ADMIN_USER", env("GRAFANA_ADMIN_USER", "admin"),
+                "GF_SECURITY_ADMIN_PASSWORD", env("GRAFANA_ADMIN_PASSWORD", "admin")));
+
+        ApplicationLoadBalancer alb = ApplicationLoadBalancer.Builder.create(this, "patient-gateway-alb")
+                .loadBalancerName("patient-gateway-alb")
+                .vpc(vpc)
+                .internetFacing(true)
+                .securityGroup(albSg)
+                .vpcSubnets(SubnetSelection.builder().subnetType(SubnetType.PUBLIC).build())
+                .build();
+
+        ApplicationTargetGroup targetGroup = ApplicationTargetGroup.Builder.create(this, "api-gateway-tg")
+                .targetGroupName("api-gateway-tg")
+                .vpc(vpc)
+                .port(8080)
+                .protocol(ApplicationProtocol.HTTP)
+                .targetType(TargetType.IP)
+                .healthCheck(HealthCheck.builder().path("/").healthyHttpCodes("200-499").build())
+                .build();
+
+        targetGroup.addTarget(apiGateway.loadBalancerTarget(LoadBalancerTargetOptions.builder()
+                .containerName("api-gateway")
+                .containerPort(8080)
+                .build()));
+
+        ApplicationListener.Builder.create(this, "api-gateway-listener")
+                .loadBalancer(alb)
+                .port(80)
+                .protocol(ApplicationProtocol.HTTP)
+                .defaultTargetGroups(List.of(targetGroup))
+                .build();
     }
 
     private String kafkaBootstrapBrokers() {
@@ -272,7 +314,7 @@ public class PatientManagementStack extends Stack {
                 .memoryLimitMiB(1024)
                 .build();
 
-        String image = env("ECR_REGISTRY", "000000000000.dkr.ecr.us-east-1.localstack.cloud")
+        String image = env("ECR_REGISTRY", "000000000000.dkr.ecr.us-east-1.localhost.localstack.cloud:4566")
                 + "/" + name + ":" + env("ECR_TAG", "latest");
 
         taskDefinition.addContainer(name, ContainerDefinitionOptions.builder()

@@ -16,7 +16,7 @@ fi
 : "${AWS_DEFAULT_REGION:=us-east-1}"
 : "${AWS_ACCESS_KEY_ID:=test}"
 : "${AWS_SECRET_ACCESS_KEY:=test}"
-: "${ECR_REGISTRY:=000000000000.dkr.ecr.us-east-1.localstack.cloud}"
+: "${ECR_REGISTRY:=000000000000.dkr.ecr.us-east-1.localhost.localstack.cloud:4566}"
 : "${ECR_TAG:=latest}"
 export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
 
