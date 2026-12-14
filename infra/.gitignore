@@ -1,3 +1,7 @@
 target/
 cdk.out/
 .env
+
+volume/
+volume/**
+/volume/
