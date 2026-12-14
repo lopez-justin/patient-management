@@ -374,7 +374,7 @@ public class PatientManagementStack extends Stack {
             Map<String, String> extra) {
         Map<String, String> environment = new LinkedHashMap<>();
         environment.put("DB_HOST", db.getDbInstanceEndpointAddress());
-        environment.put("DB_PORT", "5432");
+        environment.put("DB_PORT", db.getDbInstanceEndpointPort());
         environment.put("DB_NAME", database);
         environment.put("DB_USERNAME", user);
         environment.put("DB_PASSWORD", password);
