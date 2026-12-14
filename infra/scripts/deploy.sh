@@ -50,7 +50,7 @@ fi
 echo "Creando stack $STACK_NAME"
 aws "${AWS_OPTS[@]}" cloudformation create-stack \
     --stack-name "$STACK_NAME" \
-    --template-url "s3://$CFN_BUCKET/$TEMPLATE_KEY" \
+    --template-url "${AWS_ENDPOINT_URL%/}/$CFN_BUCKET/$TEMPLATE_KEY" \
     --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM >/dev/null
 
 if ! aws "${AWS_OPTS[@]}" cloudformation wait stack-create-complete --stack-name "$STACK_NAME"; then

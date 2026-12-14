@@ -43,6 +43,9 @@ import software.amazon.awscdk.services.elasticloadbalancingv2.ApplicationTargetG
 import software.amazon.awscdk.services.elasticloadbalancingv2.HealthCheck;
 import software.amazon.awscdk.services.elasticloadbalancingv2.TargetType;
 import software.amazon.awscdk.services.iam.CfnRole;
+import software.amazon.awscdk.services.iam.ManagedPolicy;
+import software.amazon.awscdk.services.iam.Role;
+import software.amazon.awscdk.services.iam.ServicePrincipal;
 import software.amazon.awscdk.services.lambda.CfnFunction;
 import software.amazon.awscdk.services.logs.LogGroup;
 import software.amazon.awscdk.services.msk.CfnCluster;
@@ -132,7 +135,7 @@ public class PatientManagementStack extends Stack {
         kafka = CfnCluster.Builder.create(this, "patient-kafka")
                 .clusterName("patient-kafka")
                 .kafkaVersion("3.6.0")
-                .numberOfBrokerNodes(1)
+                .numberOfBrokerNodes(2)
                 .brokerNodeGroupInfo(CfnCluster.BrokerNodeGroupInfoProperty.builder()
                         .clientSubnets(privateSubnetIds())
                         .securityGroups(List.of(dataSg.getSecurityGroupId()))
@@ -245,7 +248,15 @@ public class PatientManagementStack extends Stack {
                             client = boto3.client('kafka', endpoint_url=os.environ.get('AWS_ENDPOINT_URL'))
                             brokers = client.get_bootstrap_brokers(
                                 ClusterArn=event['ResourceProperties']['ClusterArn'])
-                            data = {'BootstrapBrokerString': brokers['BootstrapBrokerString']}
+                            key = next((k for k in (
+                                'BootstrapBrokerString',
+                                'BootstrapBrokerStringTls',
+                                'BootstrapBrokerStringSaslScram',
+                                'BootstrapBrokerStringSaslIam',
+                            ) if brokers.get(k)), None)
+                            if not key:
+                                raise RuntimeError('No bootstrap broker in ' + str(list(brokers.keys())))
+                            data = {'BootstrapBrokerString': brokers[key]}
                         send(event, 'SUCCESS', data)
                     except Exception as error:
                         send(event, 'FAILED', {}, str(error))
@@ -267,6 +278,7 @@ public class PatientManagementStack extends Stack {
                 """;
 
         CfnRole role = CfnRole.Builder.create(this, "kafka-brokers-role")
+                .roleName("patient-kafka-brokers")
                 .assumeRolePolicyDocument(Map.<String, Object>of(
                         "Version", "2012-10-17",
                         "Statement", List.<Object>of(Map.<String, Object>of(
@@ -309,9 +321,22 @@ public class PatientManagementStack extends Stack {
                 .removalPolicy(RemovalPolicy.DESTROY)
                 .build();
 
+        Role executionRole = Role.Builder.create(this, name + "-execution-role")
+                .roleName(name + "-execution-role")
+                .assumedBy(ServicePrincipal.Builder.create("ecs-tasks.amazonaws.com").build())
+                .managedPolicies(List.of(
+                        ManagedPolicy.fromAwsManagedPolicyName("service-role/AmazonECSTaskExecutionRolePolicy")))
+                .build();
+        Role taskRole = Role.Builder.create(this, name + "-task-role")
+                .roleName(name + "-task-role")
+                .assumedBy(ServicePrincipal.Builder.create("ecs-tasks.amazonaws.com").build())
+                .build();
+
         FargateTaskDefinition taskDefinition = FargateTaskDefinition.Builder.create(this, name + "-task")
                 .cpu(512)
                 .memoryLimitMiB(1024)
+                .taskRole(taskRole)
+                .executionRole(executionRole)
                 .build();
 
         String image = env("ECR_REGISTRY", "000000000000.dkr.ecr.us-east-1.localhost.localstack.cloud:4566")
