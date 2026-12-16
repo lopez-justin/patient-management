@@ -5,12 +5,15 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INFRA_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 ROOT_DIR="$(cd "$INFRA_DIR/.." && pwd)"
 
-if [[ -f "$INFRA_DIR/.env" ]]; then
-    set -a
-    # shellcheck disable=SC1091
-    source "$INFRA_DIR/.env"
-    set +a
+if [[ ! -f "$ROOT_DIR/.env" ]]; then
+    echo "ERROR: falta $ROOT_DIR/.env. Ejecuta: cp .env.example .env" >&2
+    exit 1
 fi
+
+set -a
+# shellcheck disable=SC1091
+source "$ROOT_DIR/.env"
+set +a
 
 : "${AWS_ENDPOINT_URL:=http://localhost:4566}"
 : "${AWS_DEFAULT_REGION:=us-east-1}"
