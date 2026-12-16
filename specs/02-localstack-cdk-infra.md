@@ -1,6 +1,6 @@
 # SPEC 02 — Infraestructura local con AWS CDK en Java y LocalStack
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 01 (imagen y variables de `auth-service`); resto de servicios ya existentes en el repo
 > **Date:** 2026-12-14
 > **Objective:** Definir la infraestructura local del proyecto como una plantilla CloudFormation generada con AWS CDK en
