@@ -2,5 +2,6 @@
 .idea
 **/target
 volumes
+infra/volume
 api-requests
 *.iml
