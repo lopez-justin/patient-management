@@ -126,11 +126,11 @@ public class PatientManagementStack extends Stack {
                 .build();
 
         patientDb = postgres("patient-db", "patient_db", "patient_user",
-                env("PATIENT_DB_PASSWORD", "patient_password"));
+                requireEnv("PATIENT_DB_PASSWORD"));
         billingDb = postgres("billing-db", "billing_db", "billing_user",
-                env("BILLING_DB_PASSWORD", "billing_password"));
+                requireEnv("BILLING_DB_PASSWORD"));
         authDb = postgres("auth-db", "auth_db", "auth_user",
-                env("AUTH_DB_PASSWORD", "auth_password"));
+                requireEnv("AUTH_DB_PASSWORD"));
 
         kafka = CfnCluster.Builder.create(this, "patient-kafka")
                 .clusterName("patient-kafka")
@@ -176,22 +176,22 @@ public class PatientManagementStack extends Stack {
                 "JWT_CLOCK_SKEW", "60s"));
 
         addService("auth-service", 8082, withDb(authDb, "auth_db", "auth_user",
-                env("AUTH_DB_PASSWORD", "auth_password"), Map.of(
+                requireEnv("AUTH_DB_PASSWORD"), Map.of(
                         "JWT_ISSUER", "auth-service",
                         "JWT_KEY_ID", "auth-key-1",
-                        "JWT_PRIVATE_KEY", env("JWT_PRIVATE_KEY", ""),
-                        "JWT_PUBLIC_KEY", env("JWT_PUBLIC_KEY", ""),
+                        "JWT_PRIVATE_KEY", requireEnv("JWT_PRIVATE_KEY"),
+                        "JWT_PUBLIC_KEY", requireEnv("JWT_PUBLIC_KEY"),
                         "BOOTSTRAP_ADMIN_USERNAME", env("BOOTSTRAP_ADMIN_USERNAME", "admin"),
-                        "BOOTSTRAP_ADMIN_PASSWORD", env("BOOTSTRAP_ADMIN_PASSWORD", ""))));
+                        "BOOTSTRAP_ADMIN_PASSWORD", requireEnv("BOOTSTRAP_ADMIN_PASSWORD"))));
 
         addService("patient-service", 8081, withDb(patientDb, "patient_db", "patient_user",
-                env("PATIENT_DB_PASSWORD", "patient_password"), Map.of(
+                requireEnv("PATIENT_DB_PASSWORD"), Map.of(
                         "BILLING_SERVICE_HOST", "billing-service.patient-management.local",
                         "BILLING_SERVICE_PORT", "9090",
                         "KAFKA_BOOTSTRAP_SERVERS", kafkaBrokers)));
 
         addService("billing-service", 9090, withDb(billingDb, "billing_db", "billing_user",
-                env("BILLING_DB_PASSWORD", "billing_password"), Map.of()));
+                requireEnv("BILLING_DB_PASSWORD"), Map.of()));
 
         addService("analytics-service", 8080, Map.of(
                 "SPRING_PROFILES_ACTIVE", "dev",
@@ -201,7 +201,7 @@ public class PatientManagementStack extends Stack {
 
         addService("grafana", 3000, Map.of(
                 "GF_SECURITY_ADMIN_USER", env("GRAFANA_ADMIN_USER", "admin"),
-                "GF_SECURITY_ADMIN_PASSWORD", env("GRAFANA_ADMIN_PASSWORD", "admin")));
+                "GF_SECURITY_ADMIN_PASSWORD", requireEnv("GRAFANA_ADMIN_PASSWORD")));
 
         ApplicationLoadBalancer alb = ApplicationLoadBalancer.Builder.create(this, "patient-gateway-alb")
                 .loadBalancerName("patient-gateway-alb")
@@ -412,6 +412,14 @@ public class PatientManagementStack extends Stack {
     private static String env(String key, String fallback) {
         String value = System.getenv(key);
         return value == null || value.isBlank() ? fallback : value;
+    }
+
+    private static String requireEnv(String key) {
+        String value = System.getenv(key);
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException("Falta la variable de entorno obligatoria: " + key);
+        }
+        return value;
     }
 
     public Vpc getVpc() {

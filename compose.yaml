@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_DB: auth_db
       POSTGRES_USER: auth_user
-      POSTGRES_PASSWORD: auth_password
+      POSTGRES_PASSWORD: ${AUTH_DB_PASSWORD:?AUTH_DB_PASSWORD is required}
     ports:
       - "5402:5432"
     volumes:
@@ -27,7 +27,7 @@ services:
     environment:
       POSTGRES_DB: patient_db
       POSTGRES_USER: patient_user
-      POSTGRES_PASSWORD: patient_password
+      POSTGRES_PASSWORD: ${PATIENT_DB_PASSWORD:?PATIENT_DB_PASSWORD is required}
     ports:
       - "5400:5432"
     volumes:
@@ -47,7 +47,7 @@ services:
     environment:
       POSTGRES_DB: billing_db
       POSTGRES_USER: billing_user
-      POSTGRES_PASSWORD: billing_password
+      POSTGRES_PASSWORD: ${BILLING_DB_PASSWORD:?BILLING_DB_PASSWORD is required}
     ports:
       - "5401:5432"
     volumes:
@@ -120,7 +120,7 @@ services:
       DB_PORT: 5432
       DB_NAME: billing_db
       DB_USERNAME: billing_user
-      DB_PASSWORD: billing_password
+      DB_PASSWORD: ${BILLING_DB_PASSWORD:?BILLING_DB_PASSWORD is required}
       SPRING_PROFILES_ACTIVE: dev
     ports:
       - "9090:9090"
@@ -147,7 +147,7 @@ services:
       DB_PORT: 5432
       DB_NAME: auth_db
       DB_USERNAME: auth_user
-      DB_PASSWORD: auth_password
+      DB_PASSWORD: ${AUTH_DB_PASSWORD:?AUTH_DB_PASSWORD is required}
       SPRING_PROFILES_ACTIVE: dev
       JWT_ISSUER: auth-service
       JWT_KEY_ID: auth-key-1
@@ -184,7 +184,7 @@ services:
       DB_PORT: 5432
       DB_NAME: patient_db
       DB_USERNAME: patient_user
-      DB_PASSWORD: patient_password
+      DB_PASSWORD: ${PATIENT_DB_PASSWORD:?PATIENT_DB_PASSWORD is required}
       SPRING_PROFILES_ACTIVE: dev
       BILLING_SERVICE_HOST: billing-service
       BILLING_SERVICE_PORT: 9090
