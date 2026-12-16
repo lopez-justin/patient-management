@@ -1,6 +1,6 @@
 # SPEC 03 — Configuración reproducible: `.env` raíz y README
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 01, SPEC 02
 > **Date:** 2026-12-16
 > **Objective:** Centralizar la configuración en un `.env` raíz y documentar en un README en inglés cómo ejecutar el proyecto con Docker Compose y con LocalStack.
@@ -112,21 +112,21 @@ DB_USERNAME: auth_user, DB_PASSWORD: auth_password
 
 ## Acceptance criteria
 
-- [ ] `.env.example` existe en la raíz, está versionado y no contiene secretos reales; `git check-ignore .env` confirma que `.env` está ignorado.
-- [ ] `cp .env.example .env` con PEM válidos hace que `docker compose config` termine con código 0 y muestre las contraseñas y claves provenientes de `.env`.
-- [ ] Cambiar `PATIENT_DB_PASSWORD` en `.env` cambia el valor resuelto en `docker compose config` tanto para `patient-service-db` como para `patient-service`.
-- [ ] `compose.yaml` no contiene las contraseñas literales `patient_password`, `billing_password` ni `auth_password`.
-- [ ] Sin `.env`, `docker compose config` falla indicando la variable obligatoria que falta.
-- [ ] Con `.env` completo, `docker compose up --build` deja los servicios saludables; `POST /api/v1/auth/login` con el admin de bootstrap devuelve 200 y `GET /api/v1/patients` sin token devuelve 401 y con token válido devuelve 200.
-- [ ] `./mvnw test` pasa en todos los módulos tras mover el datasource a `application.yaml`.
-- [ ] Con `docker compose up patient-service-db` y sin variables `DB_*`, `./mvnw -pl patient-service spring-boot:run` conecta a `localhost:5400` usando los defaults.
-- [ ] `infra/.env` e `infra/.env.example` ya no existen; ambos scripts referencian `$ROOT_DIR/.env`.
-- [ ] Sin `.env`, `deploy.sh` y `build-images.sh` terminan con error claro indicando `cp .env.example .env`.
-- [ ] Con `.env` y LocalStack Pro arrancado, `docker compose --env-file .env -f infra/compose.yaml up -d` levanta LocalStack, y `build-images.sh` + `deploy.sh` completan como en SPEC 02, imprimiendo el DNS del ALB.
-- [ ] El synth del CDK sin secretos en el entorno falla con un mensaje que nombra la variable faltante; con `.env` sintetiza la plantilla.
-- [ ] `README.md` contiene las secciones de prerequisitos, quickstart, catálogo de variables, claves JWT, LocalStack, ejemplos de API, tests y troubleshooting, sin valores secretos.
-- [ ] No hay `.env`, `infra/.env` ni `*.pem` versionados (`git ls-files` no los muestra).
-- [ ] Los ejemplos de `api-requests/` siguen funcionando sin cambios (la API no cambia).
+- [x] `.env.example` existe en la raíz, está versionado y no contiene secretos reales; `git check-ignore .env` confirma que `.env` está ignorado.
+- [x] `cp .env.example .env` con PEM válidos hace que `docker compose config` termine con código 0 y muestre las contraseñas y claves provenientes de `.env`.
+- [x] Cambiar `PATIENT_DB_PASSWORD` en `.env` cambia el valor resuelto en `docker compose config` tanto para `patient-service-db` como para `patient-service`.
+- [x] `compose.yaml` no contiene las contraseñas literales `patient_password`, `billing_password` ni `auth_password`.
+- [x] Sin `.env`, `docker compose config` falla indicando la variable obligatoria que falta.
+- [x] Con `.env` completo, `docker compose up --build` deja los servicios saludables; `POST /api/v1/auth/login` con el admin de bootstrap devuelve 200 y `GET /api/v1/patients` sin token devuelve 401 y con token válido devuelve 200.
+- [x] `./mvnw test` pasa en todos los módulos tras mover el datasource a `application.yaml`.
+- [x] Con `docker compose up patient-service-db` y sin variables `DB_*`, `./mvnw -pl patient-service spring-boot:run` conecta a `localhost:5400` usando los defaults.
+- [x] `infra/.env` e `infra/.env.example` ya no existen; ambos scripts referencian `$ROOT_DIR/.env`.
+- [x] Sin `.env`, `deploy.sh` y `build-images.sh` terminan con error claro indicando `cp .env.example .env`.
+- [x] Con `.env` y LocalStack Pro arrancado, `docker compose --env-file .env -f infra/compose.yaml up -d` levanta LocalStack, y `build-images.sh` + `deploy.sh` completan como en SPEC 02, imprimiendo el DNS del ALB.
+- [x] El synth del CDK sin secretos en el entorno falla con un mensaje que nombra la variable faltante; con `.env` sintetiza la plantilla.
+- [x] `README.md` contiene las secciones de prerequisitos, quickstart, catálogo de variables, claves JWT, LocalStack, ejemplos de API, tests y troubleshooting, sin valores secretos.
+- [x] No hay `.env`, `infra/.env` ni `*.pem` versionados (`git ls-files` no los muestra).
+- [x] Los ejemplos de `api-requests/` siguen funcionando sin cambios (la API no cambia).
 
 ## Decisions
 
