@@ -188,6 +188,7 @@ public class PatientManagementStack extends Stack {
                 requireEnv("PATIENT_DB_PASSWORD"), Map.of(
                         "BILLING_SERVICE_HOST", "billing-service.patient-management.local",
                         "BILLING_SERVICE_PORT", "9090",
+                        "JAVA_TOOL_OPTIONS", "-Djava.net.preferIPv4Stack=true",
                         "KAFKA_BOOTSTRAP_SERVERS", kafkaBrokers)));
 
         addService("billing-service", 9090, withDb(billingDb, "billing_db", "billing_user",
